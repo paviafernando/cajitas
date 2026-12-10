@@ -203,6 +203,9 @@ body.night{filter:brightness(.82)}
 
 <div id="night"></div>
 
+<script>window.PFL_CFG = { bottom: 10, left: 10 };</script>
+<script src="pf-lang-dict.js"></script>
+<script src="pf-lang.js"></script>
 <script>
 'use strict';
 /* ================= NIVELES (todos verificados con un solucionador) ================= */
@@ -609,7 +612,7 @@ function act(a){
   if(a === 'closeSettings'){ closeModal('#settings'); }
   if(a === 'fs'){ toggleFull(); closeModal('#pause'); }
   if(a === 'home'){ closeModal('#pause'); showScreen('#start'); }
-  if(a === 'hub'){ location.href = 'https://pf-juegos.vercel.app/?tv'; }
+  if(a === 'hub'){ location.href = PFL.u('https://pf-juegos.vercel.app/?tv'); }
   if(a === 'next'){ closeModal('#win'); startGame(Math.min(L.i+1, LEVELS.length-1), false); }
   if(a === 'replay'){ closeModal('#win'); P.save = null; startGame(L.i, false); }
 }

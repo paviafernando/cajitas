@@ -6,8 +6,21 @@
   "group": "Ingenio",
   "order": 30,
   "desc": "Empujá las cajas hasta su lugar. 42 niveles, deshacer y ayuda.",
-  "tags": ["🧩 42 niveles", "👑 Modo princesa", "🌙 Modo noche"],
+  "tags": [
+    "🧩 42 niveles",
+    "👑 Modo princesa",
+    "🌙 Modo noche",
+    "🌐 Español / English"
+  ],
   "url": "https://cajitas-ten.vercel.app",
   "tv": "/?hub={code}",
-  "solo": "/"
+  "solo": "/",
+  "name_en": "Boxes",
+  "desc_en": "Push the boxes into place. 42 levels, undo and hints.",
+  "tags_en": [
+    "🧩 42 levels",
+    "👑 Princess mode",
+    "🌙 Night mode",
+    "🌐 Español / English"
+  ]
 }

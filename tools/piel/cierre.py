@@ -81,6 +81,6 @@ def main(g,tit,c,base,cdn,voz,sin=lambda f:False):
 B=['/','/pf-lang.js','/pf-lang-dict.js','/manifest.webmanifest','/icon-192.png','/icon-512.png']
 if __name__=='__main__':
     g=sys.argv[1]
-    if g=='palabras': main(g,'Palabra secreta','palabras',B+['/words.js','/words-en.js'],True,True)
+    if g=='palabras': main(g,'Palabra secreta','palabras',B+['/words.js','/words-en.js'],True,True,lambda f:f.startswith('e/'))
     if g=='cajitas': main(g,'Cajitas','cajitas',B,False,False)
     if g=='rosco': main(g,'Rosco viajero','rosco',B+['/categorias.js','/categorias-en.js'],True,True,lambda f:f.startswith('voz/') and f[4:-4].split('-',1)[1] not in ('base','animales','frutas','colores','comidas','cuerpo','ropa','casa','juguetes'))

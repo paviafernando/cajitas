@@ -194,6 +194,15 @@ s=s.replace("sayThen(`${T.p.name}: ${CAT[G.cat].frase} con la ${LN[G.letter]}.`,
 R("/* ================= ARRANQUE ================= */\napplyPrefs();","/* ================= ARRANQUE ================= */\napplyPrefs(); PIEL.musica('ruta');")
 s=s.replace("let G = null, T = null, tickT","G = null; T = null; let tickT",1).replace("/* ================= ESCENARIO:","let G = null, T = null; // partida y turno\n/* ================= ESCENARIO:",1)
 R("toggle('night', S.prefs.night)","toggle('night', !!S.prefs.night)")
+# teles con navegador viejo: sin inset ni color-mix
+import re
+def ins(m):
+    v=m.group(1).split(); v=(v+[v[0]] if len(v)==1 else v); v=v+v if len(v)==2 else v+[v[1]] if len(v)==3 else v; return 'top:%s;right:%s;bottom:%s;left:%s'%tuple(v)
+s=re.sub(r'(?<=[{;])inset:([^;}]+)',ins,s)
+s=s.replace('color-mix(in srgb,var(--accent) 55%,#fff)','#ffe59b').replace('color-mix(in srgb,var(--vow) 55%,transparent)','rgba(255,159,28,.6)')
+mix={'accent':'255,159,28','ok':'54,208,122','bad':'255,91,91','bg2':'20,10,58','accent2':'255,159,28','panelS':'42,27,102'}
+s=re.sub(r'color-mix\(in srgb,\s*var\(--(\w+)\)\s*(\d+)%,\s*transparent\)',lambda m:'rgba(%s,%s)'%(mix[m.group(1)],int(m.group(2))/100),s)
+assert 'color-mix' not in s and 'inset:' not in s,re.findall(r'.{30}(?:color-mix|inset:).{50}',s)
 open(f,'w').write(s)
 d='/home/claude/rosco/pf-lang-dict.js'; q=open(d).read()
 if 'Voz grabada' not in q:

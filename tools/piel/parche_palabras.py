@@ -81,12 +81,16 @@ body.princess .k.v{background:linear-gradient(#ff7ac6,#f04fa4)}
   #cielo{display:none}
   #hintBox,#gact,#guessBar,#word{justify-content:center}
   #kb{width:61vw}
-  #kb .k{height:min(10vh,82px);font-size:min(6vh,46px)}
+  #kb .k{height:min(9.2vh,82px);font-size:min(6vh,46px)}
   #word{margin-top:auto;max-width:61vw}
   #turnMsg{margin-top:0}
 }
 @media (min-aspect-ratio:115/100) and (max-height:480px){#start>.titulo{position:absolute;margin:0;top:calc(env(safe-area-inset-top) + 8px);width:19vw;left:29.5vw}#start>.titulo+.titulo{left:49.5vw;width:18vw;top:calc(env(safe-area-inset-top) + 12px)}#start>.whoBox{margin-top:auto}#game{gap:3px}#hintEmoji{font-size:44px}#turnMsg{font-size:17px;min-height:0}#gact .pill{padding:.25em .8em;font-size:14px}.whoBox{padding:6px 12px}}
+/* los avisos no tapan las letras */
+body.jugando #toast{bottom:auto;top:37vh}
+@media (min-aspect-ratio:115/100){body.jugando #toast{top:auto;bottom:calc(env(safe-area-inset-bottom) + 62px);left:18vw;max-width:33vw}}
 /* celu como control */
+#pad .pill.on{background:linear-gradient(#ffb938,#ff9f1c)!important;color:#2b1300!important;font-family:var(--ttl);font-weight:400;font-size:26px;justify-content:center;padding:.7em 1em}
 body.pad{background:none!important}
 #pad{padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:calc(env(safe-area-inset-bottom) + 58px)}
 #pStatus{background:var(--carta);border:3px solid var(--linea)}
@@ -182,7 +186,8 @@ R("  music(true);\n  nextWord();","  music(true); { const l = PFL.main(), k = Ob
 R("document.body.classList.add('pad');","document.body.classList.add('pad'); $('#velo').className = '';")
 R("/* ================= ARRANQUE ================= */\napplyPrefs();","/* ================= ARRANQUE ================= */\napplyPrefs(); PIEL.musica('feria');")
 s=s.replace('<link rel="icon" href="/icon.svg"','<link rel="apple-touch-icon" href="/icon-192.png">\n<link rel="icon" href="/icon-192.png"')
+R("toggle('night', S.prefs.night)","toggle('night', !!S.prefs.night)")
 open(f,'w').write(s)
 d='/home/claude/palabras/pf-lang-dict.js'; q=open(d).read()
 if '¡Al barro!' not in q:
-    i=q.index('{',q.index('PFL_DICT'))+1; q=q[:i]+"\n  '¡Al barro! ¡Se quedó sin globos!': 'Into the mud! No balloons left!',\n  'Jugar ({0})': 'Play ({0})', '{0} de {1} figuritas · {2} 🪙 · {3} {4}': '{0} of {1} stickers · {2} 🪙 · {3} {4}', '{0} de {1} figuritas': '{0} of {1} stickers',"+q[i:]; open(d,'w').write(q)
+    i=q.index('{',q.index('PFL_DICT'))+1; q=q[:i]+"\n  '¡Al barro! ¡Se quedó sin globos!': 'Into the mud! No balloons left!',\n  'Jugar ({0})': 'Play ({0})', 'Siguiente palabra': 'Next word', '¡Abrir sobres!': 'Open packs!', '{0} de {1} figuritas · {2} 🪙 · {3} {4}': '{0} of {1} stickers · {2} 🪙 · {3} {4}', '{0} de {1} figuritas': '{0} of {1} stickers',"+q[i:]; open(d,'w').write(q)

@@ -1,1 +1,1 @@
-cd /home/claude/rosco && git checkout -q index.html pf-lang-dict.js && python3 /home/claude/kit/parche_rosco.py && mkdir -p piel && cp /home/claude/kit/piel/piel.js /home/claude/kit/piel/piel.css piel/ && [ -z "$1" ] || python3 /home/claude/kit/arma_rosco.py
+cd /home/claude/rosco && git checkout -q 2b717a6 -- index.html pf-lang-dict.js && python3 /home/claude/kit/parche_rosco.py && mkdir -p piel && cp /home/claude/kit/piel/piel.js /home/claude/kit/piel/piel.css piel/ && [ -z "$1" ] || python3 /home/claude/kit/arma_rosco.py

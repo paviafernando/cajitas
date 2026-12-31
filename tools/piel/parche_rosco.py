@@ -80,11 +80,15 @@ body.princess #rcLetter{background:linear-gradient(#ff93cf,#ff5fb2)}
   #side{max-width:46vw;gap:1.3vh}
   .titulo{width:25vh}.titulo+.titulo{width:29vh}
   .whoBox{width:min(860px,60vw)}#start{gap:1.6vh}
+  .wb{width:clamp(74px,12.5vmin,118px)}.wb .av{width:clamp(58px,10.5vmin,96px);font-size:clamp(36px,6.4vmin,58px)}
+  #gact{flex-wrap:nowrap;gap:.7vw}#gact .pill{font-size:clamp(12px,1.38vw,22px);padding:.55em .75em;white-space:nowrap}
 }
+@media (min-aspect-ratio:115/100) and (max-height:800px){#start>.sub{display:none}#joinBox{padding:7px 14px}#joinBox .qr{width:13vh;height:13vh}#start{padding-top:calc(env(safe-area-inset-top) + 46px)}}
 @media (min-aspect-ratio:115/100) and (max-height:480px){
   #start>.titulo{position:absolute;margin:0;top:calc(env(safe-area-inset-top) + 8px);width:17vw;left:30vw}#start>.titulo+.titulo{left:48vw;width:20vw;top:calc(env(safe-area-inset-top) + 8px)}#start>.whoBox{margin-top:auto;padding:6px 12px}
   #ring{--D:67vh}#stage{padding-top:0}#roundCard{padding:5px 14px 5px 6px}#rcLetter{width:54px;font-size:38px;border-radius:16px}#rcCat{gap:0}#rcCat .e{font-size:30px}#rcCat b{font-size:20px}#rcCat small{font-size:13px}#gact{flex-wrap:nowrap;gap:5px}#gact .pill{font-size:12.5px;padding:.4em .55em;white-space:nowrap}#hint,#heard{font-size:15px;min-height:0}#tries{font-size:14px;min-height:0}#side{gap:4px}
 }
+body.jugando #toast{bottom:auto;top:calc(env(safe-area-inset-top) + 66px)}
 /* celu como control */
 #pad{padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:calc(env(safe-area-inset-bottom) + 58px);z-index:2}
 #pStatus{background:var(--carta);border:3px solid var(--linea)}
@@ -148,6 +152,7 @@ const V = { d: 0, vel: 0, turbo: 0, golpe: 0, sale: 0, r: 0, humo: [], salto: {}
 let escAct = '';
 function escenario() {
   document.body.classList.toggle('jugando', cur === 'game'); if (HUB) document.body.classList.add('conhub');
+  if (cur === 'setup') PIEL.precarga((PFL.lang === 'both' ? ['es', 'en'] : [PFL.main() === 'en' ? 'en' : 'es']).map(l => l + '-base'));
   $('#velo').className = cur === 'game' ? 'nada' : cur === 'start' ? 'suave' : '';
   const l = PFL.main() === 'en' ? 'en' : 'es', src = `piel/img/ros1_${l}.webp`; if ($('#logo1') && $('#logo1').getAttribute('src') !== src) { $('#logo1').src = src; $('#logo2').src = `piel/img/ros2_${l}.webp`; }
   if (!escAct) { escAct = 'x'; PIEL.escena({ bg: 'cielo', ancla: 0, despues: viaje }); }
@@ -188,6 +193,7 @@ s=s.replace("sayThen(`${p.name}: ${c.frase} con la ${LN[G.letter]}.`, beginListe
 s=s.replace("sayThen(`${T.p.name}: ${CAT[G.cat].frase} con la ${LN[G.letter]}.`, beginListen)","sayThen(bi(`${T.p.name}: ${fES(G.cat)} con la ${LN[G.letter]}.`, `${T.p.name}: ${fEN(G.cat)} with the letter ${G.letter}.`), beginListen)")
 R("/* ================= ARRANQUE ================= */\napplyPrefs();","/* ================= ARRANQUE ================= */\napplyPrefs(); PIEL.musica('ruta');")
 s=s.replace("let G = null, T = null, tickT","G = null; T = null; let tickT",1).replace("/* ================= ESCENARIO:","let G = null, T = null; // partida y turno\n/* ================= ESCENARIO:",1)
+R("toggle('night', S.prefs.night)","toggle('night', !!S.prefs.night)")
 open(f,'w').write(s)
 d='/home/claude/rosco/pf-lang-dict.js'; q=open(d).read()
 if 'Voz grabada' not in q:

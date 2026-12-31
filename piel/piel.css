@@ -1,0 +1,64 @@
+/* piel.css — aspecto común (el de Triples y Acertijos): se carga DESPUÉS de los estilos de cada juego.
+   Sin color-mix, inset, :has ni dvh, para las teles con navegadores viejos. */
+@font-face{font-family:"PFE";src:url(emoji.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Fredoka";font-weight:500;font-display:swap;src:url(fonts/fredoka-500.woff2) format("woff2")}
+@font-face{font-family:"Fredoka";font-weight:600;font-display:swap;src:url(fonts/fredoka-600.woff2) format("woff2")}
+@font-face{font-family:"Fredoka";font-weight:700;font-display:swap;src:url(fonts/fredoka-700.woff2) format("woff2")}
+@font-face{font-family:"Luckiest Guy";font-display:swap;src:url(fonts/luckiest-guy.woff2) format("woff2")}
+:root{--fx:"Fredoka",ui-rounded,system-ui,sans-serif;--ttl:"Luckiest Guy","Fredoka",system-ui,sans-serif;--tinta:#1b0f33;--linea:rgba(255,255,255,.22);--carta:rgba(34,22,86,.88);--p1:#2f1f73}
+html.e3d{--fx:"PFE","Fredoka",ui-rounded,system-ui,sans-serif;--ttl:"PFE","Luckiest Guy","Fredoka",system-ui,sans-serif}
+:root,body,body.night{--bg1:#2a1b66;--bg2:#1a1044;--panel:rgba(255,255,255,.13);--panelS:#2a1b66;--ink:#fff;--soft:rgba(255,255,255,.8);--accent:#ffd23f;--accent2:#ff9f1c;--ok:#36d07a;--bad:#ff5b5b;--key:rgba(255,255,255,.16);--vow:#7d6bff;--tile:#fff;--tileInk:#2a1b66;--pend:rgba(255,255,255,.18)}
+body.princess,body.princess.night{--bg1:#a13a9c;--bg2:#5d1f78;--panel:rgba(255,255,255,.18);--panelS:#8a2f8c;--ink:#fff;--soft:rgba(255,255,255,.86);--accent:#ffe86b;--accent2:#ff5fb2;--ok:#36d07a;--key:rgba(255,255,255,.2);--vow:#ff7ac6;--tileInk:#7a2680;--pend:rgba(255,255,255,.24);--carta:rgba(122,38,128,.9);--p1:#9a3a9c;--tinta:#3a0f4a}
+html{background:#1a1044!important}
+body{background:none!important}
+html,body{color:#fff!important;font-family:var(--fx)!important;font-weight:600}
+#escena{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;display:block}
+#velo{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;background:rgba(20,10,58,.66);transition:background .4s}
+#velo.suave{background:linear-gradient(rgba(20,10,58,.46),rgba(20,10,58,.06) 60%,rgba(20,10,58,.3))}
+#velo.nada{background:linear-gradient(rgba(14,8,40,.5),rgba(14,8,40,0) 18%,rgba(14,8,40,0) 80%,rgba(14,8,40,.45))}
+body.princess #velo{background:rgba(70,14,84,.6)}
+body.princess #velo.suave{background:linear-gradient(rgba(90,20,110,.4),rgba(90,20,110,.05) 60%,rgba(90,20,110,.28))}
+body.princess #velo.nada{background:linear-gradient(rgba(70,14,84,.42),rgba(70,14,84,0) 18%,rgba(70,14,84,0) 80%,rgba(70,14,84,.38))}
+.screen{background:none!important}
+h1,h2{font-family:var(--ttl)!important;font-weight:400!important;letter-spacing:.02em;line-height:1.08;text-shadow:0 3px 0 var(--tinta)}
+.sub{font-weight:600}
+.titulo{display:block;width:min(88vw,60vh,560px);height:auto;margin:0 auto;animation:pf-bob 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(10,4,40,.4))}
+@keyframes pf-bob{50%{transform:translateY(-6px) rotate(-1deg)}}
+.whoBox,#joinBox,.apage,.card{background:var(--carta)!important;border:3px solid var(--linea);box-shadow:0 10px 34px rgba(10,4,40,.45)}
+#joinBox b{font-family:var(--ttl);font-weight:400}
+.wb{font-weight:700}
+.wb .av,.pcard .av,.gp .av,.chip .av,.rr .av,.pod .av,.lv .av,#avPrev,#cAv,#pad header .av,.pad header .av{background:rgba(255,255,255,.2)!important}
+.wb .av{filter:none!important;opacity:.55;border:4px solid transparent}
+.wb.on .av{opacity:1;box-shadow:0 0 0 5px var(--accent2),0 8px 22px rgba(0,0,0,.3)!important}
+.wb.add .av{background:none!important;opacity:1}
+/* botones */
+.big,.menu button.primary{background:linear-gradient(#ffb938,#ff9f1c)!important;color:#2b1300!important;font-family:var(--ttl)!important;font-weight:400!important;letter-spacing:.02em;border:3px solid var(--tinta)!important;box-shadow:0 5px 0 var(--tinta),inset 0 3px 0 rgba(255,255,255,.45)!important;padding-top:.5em;padding-bottom:.42em}
+body.princess .big,body.princess .menu button.primary{background:linear-gradient(#ff93cf,#ff5fb2)!important;color:#fff!important}
+.big:active{transform:translateY(3px)!important;box-shadow:0 2px 0 var(--tinta)!important}
+.pill{background:var(--p1);border:3px solid var(--tinta);box-shadow:0 4px 0 var(--tinta),inset 0 2px 0 rgba(255,255,255,.2);font-weight:700}
+.pill:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}
+.pill.on{background:#ffd23f!important;color:#2b1600!important}
+.ib{background:var(--carta)!important;border:2px solid var(--linea);border-radius:15px!important}
+.ib.on,.fsb.on,#fsBtn.on{background:#ff9f1c!important;color:#2b1300}
+button:focus-visible,.focus{outline:4px solid #ffd23f!important;outline-offset:3px}
+.inp{background:#fff!important;color:#2a1b66!important;border:4px solid var(--tinta)!important;font-weight:700}
+.inp::placeholder{color:#8a80ad}
+.avb{background:rgba(255,255,255,.12)!important}
+.avb.on{border-color:#ff9f1c!important;background:rgba(255,255,255,.26)!important}
+.mode{background:var(--carta)!important;border:4px solid var(--linea)!important}
+.mode b{font-family:var(--ttl);font-weight:400;letter-spacing:.02em}
+.mode.on{border-color:#ff9f1c!important;background:rgba(255,159,28,.3)!important;box-shadow:0 0 0 3px var(--tinta)}
+.ov{background:rgba(20,10,58,.86)!important;z-index:40}
+body.princess .ov{background:rgba(84,20,100,.86)!important}
+.gain,.rr{background:var(--carta)!important;border:2px solid var(--linea)}
+.pod .blk{border:3px solid var(--tinta);border-bottom:0}
+#toast{width:max-content;background:var(--panelS)!important;border:3px solid #ffd23f;color:#fff!important;font-weight:700}
+/* barra de idioma: arriba a la izquierda; mientras se juega, abajo a la izquierda y con lugar propio */
+#pfl-bar{top:calc(env(safe-area-inset-top) + 10px)!important;left:10px!important;right:auto!important;bottom:auto!important;transform:none!important;z-index:58!important;font-family:var(--fx)!important;border-radius:15px!important;background:var(--carta)!important;border:2px solid var(--linea)!important;box-shadow:none!important}
+#pfl-bar div.on{background:#ffd23f!important}
+body.conhub #pfl-bar{left:calc(2vmin + min(8vmin,56px) + 14px)!important}
+body.jugando #pfl-bar{top:auto!important;left:10px!important;bottom:calc(env(safe-area-inset-bottom) + 8px)!important}
+/* números del control */
+html.tvk .ib[data-num],html.tvk [data-num]{overflow:visible}
+html.tvk [data-num]::after{content:attr(data-num);position:absolute;top:-12px;left:-8px;min-width:26px;height:26px;padding:0 5px;border-radius:13px;background:#ffd23f;color:#2b1600;font:700 16px/26px "Fredoka",system-ui,sans-serif;text-align:center;box-shadow:0 2px 0 #b88a00;z-index:6;pointer-events:none;text-shadow:none;letter-spacing:0;opacity:1;display:block;transform:none;animation:none}
+html.tvk .k[data-num]::after{top:-7px;left:-5px;min-width:20px;height:18px;line-height:18px;font-size:12px;padding:0 3px}

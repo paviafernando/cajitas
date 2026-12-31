@@ -1,5 +1,9 @@
 // Cajitas — textos en inglés.
 window.PFL_DICT = {
+  '¿Quién juega?': 'Who\'s playing?', 'Nuevo': 'New', 'Nuevo jugador': 'New player', 'Editar jugador': 'Edit player', 'Editar': 'Edit', 'Crear jugador': 'Create player', '¡Listo!': 'Done!', 'Nombre': 'Name', 'Tu nombre': 'Your name',
+  'Reiniciar su progreso': 'Reset their progress', 'Borrar jugador': 'Delete player', 'Cancelar': 'Cancel', 'Tocá un jugador para cambiarlo': 'Tap a player to change them',
+  'Tocá otra vez para borrarlo (se pierden sus estrellas)': 'Tap again to delete (their stars will be lost)', 'Tocá otra vez para que empiece de cero': 'Tap again to start from zero',
+  'La granja': 'The farm', 'El bosque': 'The forest', 'El depósito': 'The warehouse', 'La nieve': 'The snow', 'El castillo': 'The castle',
   'Cajitas': 'Boxes', 'Regalitos': 'Little Gifts', 'Menú': 'Menu', 'Reiniciar': 'Restart', 'Deshacer': 'Undo', 'Ayuda': 'Help', 'Pantalla completa': 'Full screen',
   'Arriba': 'Up', 'Izquierda': 'Left', 'Derecha': 'Right', 'Abajo': 'Down', 'Volver': 'Back', 'Nivel': 'Level', 'Nivel {0}': 'Level {0}', 'Nivel {0} de {1}': 'Level {0} of {1}',
   'Empujá cada caja hasta su lugar': 'Push each box into its place', 'Llevá cada regalo hasta su corazón': 'Bring each gift to its heart', 'Jugar': 'Play', 'Niveles': 'Levels',

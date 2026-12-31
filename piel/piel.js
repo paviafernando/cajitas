@@ -108,12 +108,13 @@
 
   /* ---------- Números del control de la tele en cada botón (regla 4b) ---------- */
   var tvk = QS.tv != null || QS.hub != null, buf = '', bufT = 0;
-  function marca() { if (tvk) H.classList.add('tvk'); } marca();
+  function marca() { if (tvk && !H.classList.contains('tvk')) { H.classList.add('tvk'); if (P.alMarcar) P.alMarcar(); } } marca();
   function vis(e) { if (e.disabled || !e.offsetParent) return false; var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && getComputedStyle(e).visibility !== 'hidden'; }
   P.zona = function () { return D.body; };
   function pone(b, v) { if (b.getAttribute('data-num') === v) return; b.setAttribute('data-num', v); if (getComputedStyle(b).position === 'static') b.style.position = 'relative'; }
   function numera() {
-    if (!tvk) return; var z = P.zona(); if (!z) return; var l = [].slice.call(z.querySelectorAll('button')).filter(vis), big = l.filter(function (b) { return b.classList.contains('big') || b.classList.contains('primary'); })[0], res = l.filter(function (b) { return b !== big; }), two = res.length > 9, old = D.querySelectorAll('[data-num]'), i;
+    if (!tvk) return; var z = P.zona(); if (!z) return; var l = [].slice.call(z.querySelectorAll('button')).filter(vis), big = l.filter(function (b) { return b.classList.contains('big') || b.classList.contains('primary'); })[0], fijo = l.filter(function (b) { return b.getAttribute('data-fijo') != null; }), res = l.filter(function (b) { return b !== big; }), two = res.length > 9, old = D.querySelectorAll('[data-num]'), i;
+    if (fijo.length) { for (i = 0; i < old.length; i++) if (fijo.indexOf(old[i]) < 0) old[i].removeAttribute('data-num'); fijo.forEach(function (b) { pone(b, b.getAttribute('data-fijo')); }); return; } // pantallas con números elegidos a mano
     for (i = 0; i < old.length; i++) if (l.indexOf(old[i]) < 0) old[i].removeAttribute('data-num'); if (big) pone(big, '0');
     res.forEach(function (b, n) { var v = String(two ? n + 11 : n + 1); pone(b, v); });
   }
@@ -121,6 +122,6 @@
   function aprieta(n) { var b = D.querySelector('[data-num="' + n + '"]'); if (b) { b.click(); setTimeout(numera, 60); return true; } return false; }
   addEventListener('keydown', function (e) {
     var k = e.keyCode, n = k >= 48 && k <= 57 ? k - 48 : k >= 96 && k <= 105 ? k - 96 : -1; if (n < 0 || e.ctrlKey || e.altKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).nodeName || '')) return; if (!tvk) { tvk = true; marca(); numera(); }
-    e.preventDefault(); e.stopPropagation(); clearTimeout(bufT); buf += n; if (buf.length === 1 && n > 0 && D.querySelector('[data-num="' + buf + '1"],[data-num^="' + buf + '"]') && !D.querySelector('[data-num="' + buf + '"]')) { bufT = setTimeout(function () { buf = ''; }, 1600); return; } aprieta(buf); buf = '';
+    e.preventDefault(); e.stopPropagation(); if (P.numero && P.numero(n, e)) { buf = ''; return; } clearTimeout(bufT); buf += n; if (buf.length === 1 && n > 0 && D.querySelector('[data-num="' + buf + '1"],[data-num^="' + buf + '"]') && !D.querySelector('[data-num="' + buf + '"]')) { bufT = setTimeout(function () { buf = ''; }, 1600); return; } aprieta(buf); buf = '';
   }, true);
 })();

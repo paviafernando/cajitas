@@ -150,18 +150,18 @@ body:not(.land).padon #toast{bottom:210px}
 <canvas id="cv"></canvas>
 
 <div id="bar">
-  <button class="ib" id="bMenu" aria-label="Menú">☰</button>
-  <button class="ib" id="bRestart" aria-label="Reiniciar">🔄</button>
+  <button class="ib" data-fijo="0" id="bMenu" aria-label="Menú">☰</button>
+  <button class="ib" data-fijo="1" id="bRestart" aria-label="Reiniciar">🔄</button>
   <div class="info"><b>Nivel <span id="lvName" style="font-size:inherit;color:inherit">1</span><span id="lvTot" style="font-size:inherit;color:inherit"> de 42</span></b><span id="lvStats">👟 0 · 📦 0</span></div>
-  <button class="ib" id="bUndo" aria-label="Deshacer">↶<span class="badge" id="undoN">3</span></button>
-  <button class="ib" id="bHelp" aria-label="Ayuda">💡</button>
+  <button class="ib" data-fijo="3" id="bUndo" aria-label="Deshacer">↶<span class="badge" id="undoN">3</span></button>
+  <button class="ib" data-fijo="5" id="bHelp" aria-label="Ayuda">💡</button>
   <button class="ib fsb" aria-label="Pantalla completa">⛶</button>
 </div>
 
 <div id="dpad" class="hidden">
-  <span></span><button data-d="0" aria-label="Arriba">▲</button><span></span>
-  <button data-d="3" aria-label="Izquierda">◀</button><span></span><button data-d="1" aria-label="Derecha">▶</button>
-  <span></span><button data-d="2" aria-label="Abajo">▼</button><span></span>
+  <span></span><button data-fijo="2" data-d="0" aria-label="Arriba">▲</button><span></span>
+  <button data-fijo="4" data-d="3" aria-label="Izquierda">◀</button><span></span><button data-fijo="6" data-d="1" aria-label="Derecha">▶</button>
+  <span></span><button data-fijo="8" data-d="2" aria-label="Abajo">▼</button><span></span>
 </div>
 
 <div id="toast"></div>
@@ -460,11 +460,11 @@ function layout(){
   dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
   cv.width = W*dpr; cv.height = H*dpr;
   const land = W > H; document.body.classList.toggle('land', land);
-  const showPad = P.dpad && G && !$('#game_hidden'); $('#dpad').classList.toggle('hidden', !P.dpad); document.body.classList.toggle('padon', !!P.dpad);
+  const pad = P.dpad || document.documentElement.classList.contains('tvk'); $('#dpad').classList.toggle('hidden', !pad); document.body.classList.toggle('padon', !!pad);
   if(!L) return;
   const barH = $('#bar').offsetHeight + 4;
   let aw = W - 16, ah = H - barH - 12, ax = 8;
-  if(P.dpad){ if(land) aw -= 200; else ah -= 204; } else if(!land) ah -= 50;
+  if(pad){ if(land) aw -= 200; else ah -= 204; } else if(!land) ah -= 50;
   const ts = Math.floor(Math.min(aw / (L.w + .1), ah / (L.h + .45), 120));
   lay.ts = ts; lay.ox = ax + Math.floor((aw - ts*L.w)/2); lay.oy = barH + Math.floor((ah - ts*(L.h + .45))/2 + ts*.4);
 }
@@ -805,6 +805,9 @@ if(P.cur > maxPlayable()) P.cur = maxPlayable();
 if(P.yo && !P.jug[P.yo]) P.yo = null; if(!P.yo && Object.keys(P.jug)[0]) elegir(Object.keys(P.jug)[0]);
 if(HUB) document.body.classList.add('conhub0');
 applyPrefs(); showScreen('#start');
+// en la tele: 2 arriba, 4 izquierda, 6 derecha, 8 abajo (las flechas del control no le llegan a la página)
+PIEL.numero = n => { const d = {2:0, 4:3, 6:1, 8:2}[n]; if(d === undefined || !G || modalOpen() || document.querySelector('.screen:not(.hidden)')) return false; unlockAudio(); enqueue(d); return true; };
+PIEL.alMarcar = () => layout();
 PIEL.zona = () => [...document.querySelectorAll('.modal:not(.hidden)')].pop() || document.querySelector('.screen:not(.hidden)') || document.body;
 requestAnimationFrame(frame);
 if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

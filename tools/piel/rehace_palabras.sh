@@ -1,1 +1,0 @@
-cd /home/claude/palabras && git checkout -q de413c4 -- index.html pf-lang-dict.js && python3 /home/claude/kit/parche_palabras.py && cp /home/claude/kit/piel/piel.js /home/claude/kit/piel/piel.css piel/ && [ -z "$1" ] || python3 /home/claude/kit/arma_palabras.py
